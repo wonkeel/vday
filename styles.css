@@ -1,21 +1,47 @@
+@font-face {
+  font-family: "Game Bubble";
+  src: url("fonts/GameBubble.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Custom theme colors */
+  --bg-start: #d1ebf6;
+  --bg-end: #f6d4e3;
+  --card-bg: #ffffff;
+  --title-color: #c6e7fa;
+  --yes-color: #fefbba;
+  --no-color: #f6d4e3;
+  --button-text: #3b4750;
+  --shadow: 0 20px 40px rgba(209, 235, 246, 0.45);
+}
+
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-    background-color: #f9e3e3;
-    font-family: 'Arial', sans-serif;
-    flex-direction: column;
-  }
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  font-family: "Game Bubble", 'Arial', sans-serif;
+  flex-direction: column;
+  padding: 24px;
+}
   
   .container {
     text-align: center;
+    background: var(--card-bg);
+    padding: 28px 32px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
   }
   
   h1 {
     font-size: 2.5em;
-    color: #d32f2f;
+    color: var(--title-color);
+    margin: 0 0 8px;
   }
   
   .buttons {
@@ -26,26 +52,34 @@ body {
     font-size: 1.5em;
     padding: 10px 20px;
     margin-right: 10px;
-    background-color: #4caf50;
-    color: white;
+    background-color: var(--yes-color);
+    color: var(--button-text);
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   
   .no-button {
     font-size: 1.5em;
     padding: 10px 20px;
-    background-color: #f44336;
-    color: white;
+    background-color: var(--no-color);
+    color: var(--button-text);
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .yes-button:hover,
+  .no-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
   }
   
   .gif_container img {
     max-width: 100%;
     height: auto;
-    border-radius: 10px;
+    border-radius: 12px;
     margin-top: 20px;
   }
